@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbolle | UAI 2026</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Header -->
+    <header>
+        <h1>Futbolle</h1>
+        <nav>
+            <ul>
+                <li><button type="button" id="btn-historial" class="btn-secundario">Historial</button></li>
+                <li><button type="button" id="btn-tema" class="btn-secundario">☀️ Modo Claro</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Modal Inicio (Ingreso de Nombre y Dificultad) -->
+        <div id="modal-inicio" class="modal-backdrop">
+            <div class="modal-content">
+                <h2>¡Bienvenido a Futbolle!</h2>
+                <p>Adiviná el jugador secreto en 8 intentos utilizando las pistas de sus atributos.</p>
+                
+                <div style="width: 100%; text-align: left;">
+                    <label for="input-jugador" style="font-weight: bold; font-size: 14px;">Tu Nombre:</label>
+                    <input type="text" id="input-jugador" placeholder="Ingresá tu nombre..." style="margin-top: 5px;">
+                </div>
+
+                <div style="width: 100%; text-align: left;">
+                    <label for="select-dificultad" style="font-weight: bold; font-size: 14px;">Dificultad:</label>
+                    <select id="select-dificultad" style="margin-top: 5px;">
+                        <option value="facil">Fácil (Todas las pistas visibles)</option>
+                        <option value="medio">Medio (Tiempo estándar y puntaje normal)</option>
+                        <option value="dificil">Difícil (Oculta la pista de Club)</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btn-comenzar" class="modal-button">Comenzar Partida</button>
+            </div>
+        </div>
+
+        <!-- Modal de Avisos del Sistema -->
+        <div id="modal-aviso" class="modal-backdrop hidden">
+            <div class="modal-content">
+                <h3 id="modal-titulo">Aviso</h3>
+                <p id="modal-mensaje"></p>
+                <button type="button" id="btn-cerrar-modal" class="modal-button">Aceptar</button>
+            </div>
+        </div>
+
+        <!-- Modal de Historial -->
+        <div id="modal-historial" class="modal-backdrop hidden">
+            <div class="modal-content modal-ancho">
+                <h3>Historial de Partidas</h3>
+                <div id="historial-lista"></div>
+                <button type="button" id="btn-cerrar-historial" class="modal-button">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Tablero de Juego -->
+        <section id="sec-juego" class="hidden">
+            <div id="info-partida">
+                <p>Jugador: <span id="nombre-jugador-display"></span></p>
+                <p>Dificultad: <span id="dificultad-display"></span></p>
+                <p>Intentos restantes: <span id="intentos-restantes">8</span></p>
+                <p>Tiempo: <span id="temporizador">00:00</span></p>
+                <button type="button" id="btn-reiniciar" class="btn-secundario">Reiniciar Partida</button>
+            </div>
+
+            <!-- Buscador de Jugadores -->
+            <div id="buscador-container">
+                <input type="text" id="input-busqueda" placeholder="Buscar jugador de fútbol..." autocomplete="off">
+                <ul id="lista-autocompletado" class="hidden"></ul>
+            </div>
+
+            <!-- Tablero donde se agregan los intentos -->
+            <div id="tablero-intentos"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Futbolle - UAI | <a href="https://github.com/Martinpaire/futbolle" target="_blank" rel="noopener noreferrer">Ver Código en GitHub</a></p>
+    </footer>
+
+    <!-- Scripts JS -->
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

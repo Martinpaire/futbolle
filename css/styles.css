@@ -1,0 +1,334 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+    margin: 0;
+}
+
+body.dark-mode {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+body.light-mode {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+/* HEADER Y NAV */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: #1e293b;
+    border-bottom: 1px solid #334155;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #22c55e;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+header nav ul {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+header nav a:hover {
+    color: #22c55e;
+}
+
+/* MAIN */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 32px 16px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BOTONES */
+.btn-secundario {
+    padding: 8px 16px;
+    background-color: transparent;
+    border: 1.5px solid #22c55e;
+    color: #22c55e;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secundario:hover {
+    background-color: #22c55e;
+    color: #ffffff;
+}
+
+/* MODALES */
+.modal-backdrop {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+body.light-mode .modal-content {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-color: #e2e8f0;
+}
+
+.modal-ancho {
+    max-width: 650px;
+}
+
+.modal-button {
+    padding: 10px 20px;
+    background-color: #22c55e;
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.modal-button:hover {
+    background-color: #16a34a;
+}
+
+#select-dificultad, #input-jugador {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.light-mode #select-dificultad,
+body.light-mode #input-jugador {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* OCULTAR FOTO */
+#foto-container {
+    display: none !important;
+}
+
+/* SECCIÓN DE JUEGO */
+#sec-juego {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#info-partida {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #1e293b;
+    padding: 14px 24px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 650px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode #info-partida {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+}
+
+#info-partida p {
+    font-size: 14px;
+    margin: 0;
+    font-weight: 600;
+}
+
+#info-partida span {
+    color: #22c55e;
+    font-weight: 700;
+}
+
+/* BUSCADOR Y AUTOCOMPLETADO */
+#buscador-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 24px auto;
+}
+
+#input-busqueda {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 2px solid #334155;
+    background-color: #1e293b;
+    color: #fff;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#input-busqueda:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+body.light-mode #input-busqueda {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+#lista-autocompletado {
+    position: absolute;
+    top: 105%;
+    left: 0;
+    right: 0;
+    background-color: #1e293b;
+    border: 1px solid #22c55e;
+    border-radius: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 50;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+body.light-mode #lista-autocompletado {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+#lista-autocompletado li {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #334155;
+    font-size: 14px;
+}
+
+body.light-mode #lista-autocompletado li {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+#lista-autocompletado li:hover {
+    background-color: #22c55e;
+    color: #ffffff;
+}
+
+/* TABLERO DE TARJETAS */
+#tablero-intentos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+}
+
+#historial-lista {
+    width: 100%;
+    max-height: 280px;
+    overflow-y: auto;
+    text-align: left;
+    font-size: 13px;
+}
+
+.historial-item {
+    padding: 10px;
+    border-bottom: 1px solid #334155;
+}
+
+/* FOOTER */
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background-color: #1e293b;
+    border-top: 1px solid #334155;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body.light-mode footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e2e8f0;
+}
+
+footer a {
+    color: #22c55e;
+    margin-left: 5px;
+    text-decoration: none;
+    font-weight: 600;
+}
