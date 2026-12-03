@@ -12,8 +12,6 @@ var intentosRestantesDisplay = document.getElementById('intentos-restantes');
 var temporizadorDisplay = document.getElementById('temporizador');
 var listaAutocompletado = document.getElementById('lista-autocompletado');
 var tableroIntentos = document.getElementById('tablero-intentos');
-var fotoContainer = document.getElementById('foto-container');
-var fotoJugadorSecreto = document.getElementById('foto-jugador-secreto');
 var modalHistorial = document.getElementById('modal-historial');
 var historialLista = document.getElementById('historial-lista');
 var btnCerrarHistorial = document.getElementById('btn-cerrar-historial');
@@ -21,9 +19,6 @@ var btnHistorial = document.getElementById('btn-historial');
 var btnTema = document.getElementById('btn-tema');
 
 var indiceSeleccionado = -1;
-
-// Silueta estilizada de jugador con textura y sombras para marcar fuertemente el desenfoque
-var SVG_SILUETA_FUTBOL = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%231e293b"/><stop offset="100%" stop-color="%230f172a"/></linearGradient></defs><rect width="200" height="200" fill="url(%23g)"/><circle cx="100" cy="65" r="30" fill="%23f8fafc"/><path d="M70 65 Q100 35 130 65 Q100 50 70 65 Z" fill="%230f172a"/><path d="M45 175 C45 115, 65 105, 100 105 C135 105, 155 115, 155 175 Z" fill="%2322c55e"/><path d="M85 105 L115 105 L125 175 L75 175 Z" fill="%2316a34a"/><polygon points="100,115 90,135 110,135" fill="%23ffffff"/><text x="100" y="160" font-family="Arial" font-weight="bold" font-size="22" fill="%23ffffff" text-anchor="middle">?</text></svg>';
 
 function mostrarModalAviso(titulo, mensaje) {
     modalTitulo.textContent = titulo;
@@ -35,37 +30,12 @@ function ocultarModalAviso() {
     modalAviso.classList.add('hidden');
 }
 
-function iniciarPantallaJuego(nombreJugador, dificultad, fotoUrl) {
+function iniciarPantallaJuego(nombreJugador, dificultad) {
     modalInicio.classList.add('hidden');
     secJuego.classList.remove('hidden');
     nombreJugadorDisplay.textContent = nombreJugador;
     dificultadDisplay.textContent = dificultad.toUpperCase();
     tableroIntentos.innerHTML = '';
-
-    if (dificultad === 'facil') {
-        fotoJugadorSecreto.onerror = function() {
-            this.onerror = null;
-            this.src = SVG_SILUETA_FUTBOL;
-        };
-
-        if (fotoUrl && fotoUrl.trim() !== '' && fotoUrl.indexOf('http') === 0) {
-            fotoJugadorSecreto.src = fotoUrl;
-        } else {
-            fotoJugadorSecreto.src = SVG_SILUETA_FUTBOL;
-        }
-
-        // Desenfoque fuerte inicial (18px)
-        fotoJugadorSecreto.style.filter = 'blur(18px)';
-        fotoContainer.classList.remove('hidden');
-    } else {
-        fotoContainer.classList.add('hidden');
-    }
-}
-
-function actualizarDesenfoqueFoto(intentosRestantes) {
-    // Reduce drásticamente de 18px a 0px a medida que restan intentos
-    var blurPx = Math.max(0, (intentosRestantes - 1) * 2.5);
-    fotoJugadorSecreto.style.filter = 'blur(' + blurPx + 'px)';
 }
 
 function mostrarSugerencias(jugadores, callbackSeleccion) {
@@ -101,7 +71,7 @@ function resaltarSugerencia(items) {
     var i;
     for (i = 0; i < items.length; i++) {
         if (i === indiceSeleccionado) {
-            items[i].style.backgroundColor = '#4caf50';
+            items[i].style.backgroundColor = '#22c55e';
             items[i].style.color = '#ffffff';
         } else {
             items[i].style.backgroundColor = '';
@@ -185,7 +155,7 @@ function renderizarHistorial(partidas) {
         item.className = 'historial-item';
         var p = partidas[i];
         item.innerHTML = '<strong>' + p.jugadorHumano + '</strong> - ' +
-            (p.resultado === 'GANÓ' ? '<span style="color:#4caf50;">GANÓ</span>' : '<span style="color:#f44336;">PERDIÓ</span>') +
+            (p.resultado === 'GANÓ' ? '<span style="color:#22c55e;">GANÓ</span>' : '<span style="color:#f44336;">PERDIÓ</span>') +
             ' | Intentos: ' + p.intentos + ' | Puntaje: ' + p.puntaje + ' pts | Tiempo: ' + p.duracion + ' | Fecha: ' + p.fecha;
         historialLista.appendChild(item);
     }

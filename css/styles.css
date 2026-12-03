@@ -17,7 +17,6 @@ body.light-mode {
     color: #0f172a;
 }
 
-/* HEADER Y NAV */
 header {
     display: flex;
     justify-content: space-between;
@@ -61,7 +60,6 @@ header nav a:hover {
     color: #22c55e;
 }
 
-/* MAIN */
 main {
     display: flex;
     flex-direction: column;
@@ -78,7 +76,6 @@ main {
     display: none !important;
 }
 
-/* BOTONES */
 .btn-secundario {
     padding: 8px 16px;
     background-color: transparent;
@@ -96,7 +93,6 @@ main {
     color: #ffffff;
 }
 
-/* MODALES */
 .modal-backdrop {
     display: flex;
     justify-content: center;
@@ -170,12 +166,6 @@ body.light-mode #input-jugador {
     border-color: #cbd5e1;
 }
 
-/* OCULTAR FOTO */
-#foto-container {
-    display: none !important;
-}
-
-/* SECCIÓN DE JUEGO */
 #sec-juego {
     display: flex;
     flex-direction: column;
@@ -216,7 +206,6 @@ body.light-mode #info-partida {
     font-weight: 700;
 }
 
-/* BUSCADOR Y AUTOCOMPLETADO */
 #buscador-container {
     position: relative;
     width: 100%;
@@ -286,7 +275,6 @@ body.light-mode #lista-autocompletado li {
     color: #ffffff;
 }
 
-/* TABLERO DE TARJETAS */
 #tablero-intentos {
     display: flex;
     flex-direction: column;
@@ -308,7 +296,6 @@ body.light-mode #lista-autocompletado li {
     border-bottom: 1px solid #334155;
 }
 
-/* FOOTER */
 footer {
     display: flex;
     justify-content: center;

@@ -9,7 +9,6 @@
 </head>
 <body class="dark-mode">
 
-    <!-- Header -->
     <header>
         <h1>Futbolle</h1>
         <nav>
@@ -20,9 +19,7 @@
         </nav>
     </header>
 
-    <!-- Main Content -->
     <main>
-        <!-- Modal Inicio (Ingreso de Nombre y Dificultad) -->
         <div id="modal-inicio" class="modal-backdrop">
             <div class="modal-content">
                 <h2>¡Bienvenido a Futbolle!</h2>
@@ -36,9 +33,9 @@
                 <div style="width: 100%; text-align: left;">
                     <label for="select-dificultad" style="font-weight: bold; font-size: 14px;">Dificultad:</label>
                     <select id="select-dificultad" style="margin-top: 5px;">
-                        <option value="facil">Fácil </option>
-                        <option value="medio">Medio </option>
-                        <option value="dificil">Difícil </option>
+                        <option value="facil">Fácil</option>
+                        <option value="medio">Medio</option>
+                        <option value="dificil">Difícil</option>
                     </select>
                 </div>
 
@@ -46,7 +43,6 @@
             </div>
         </div>
 
-        <!-- Modal de Avisos del Sistema -->
         <div id="modal-aviso" class="modal-backdrop hidden">
             <div class="modal-content">
                 <h3 id="modal-titulo">Aviso</h3>
@@ -55,7 +51,6 @@
             </div>
         </div>
 
-        <!-- Modal de Historial -->
         <div id="modal-historial" class="modal-backdrop hidden">
             <div class="modal-content modal-ancho">
                 <h3>Historial de Partidas</h3>
@@ -64,7 +59,6 @@
             </div>
         </div>
 
-        <!-- Tablero de Juego -->
         <section id="sec-juego" class="hidden">
             <div id="info-partida">
                 <p>Jugador: <span id="nombre-jugador-display"></span></p>
@@ -74,23 +68,19 @@
                 <button type="button" id="btn-reiniciar" class="btn-secundario">Reiniciar Partida</button>
             </div>
 
-            <!-- Buscador de Jugadores -->
             <div id="buscador-container">
                 <input type="text" id="input-busqueda" placeholder="Buscar jugador de fútbol..." autocomplete="off">
                 <ul id="lista-autocompletado" class="hidden"></ul>
             </div>
 
-            <!-- Tablero donde se agregan los intentos -->
             <div id="tablero-intentos"></div>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer>
         <p>© 2026 Futbolle - UAI | <a href="https://github.com/Martinpaire/futbolle" target="_blank" rel="noopener noreferrer">Ver Código en GitHub</a></p>
     </footer>
 
-    <!-- Scripts JS -->
     <script src="js/api.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/game.js"></script>

@@ -65,7 +65,7 @@ function guardarEnHistorial(resultado, intentosUsados, puntaje) {
         historial.unshift(nuevaPartida);
         localStorage.setItem('futbolle_historial', JSON.stringify(historial));
     } catch (e) {
-        console.error('Error guardando en localStorage:', e);
+        console.error('Error guardando historial:', e);
     }
 }
 
@@ -106,10 +106,6 @@ function procesarIntento(jugadorSeleccionado) {
         intentosRestantesDisplay.textContent = estadoJuego.intentosRestantes;
     }
 
-    if (estadoJuego.dificultad === 'facil') {
-        actualizarDesenfoqueFoto(estadoJuego.intentosRestantes);
-    }
-
     agregarFilaIntento(jugadorSeleccionado, estadoJuego.jugadorSecreto, estadoJuego.dificultad);
 
     var intentosUsados = 8 - estadoJuego.intentosRestantes;
@@ -133,19 +129,6 @@ function procesarIntento(jugadorSeleccionado) {
     }
 }
 
-function obtenerJugadorSurtido(reintentosRestantes, callbackExito, callbackError) {
-    obtenerJugadorAleatorio(
-        function(jugador) {
-            if (reintentosRestantes > 0 && estadoJuego.ultimaNacionalidad && jugador.nationality === estadoJuego.ultimaNacionalidad) {
-                obtenerJugadorSurtido(reintentosRestantes - 1, callbackExito, callbackError);
-            } else {
-                callbackExito(jugador);
-            }
-        },
-        callbackError
-    );
-}
-
 function iniciarPartida() {
     var nombre = inputJugador ? inputJugador.value.trim() : '';
 
@@ -161,19 +144,20 @@ function iniciarPartida() {
     estadoJuego.tiempoSegundos = 0;
     estadoJuego.partidaEnCurso = true;
 
-    if (inputBusqueda) inputBusqueda.disabled = false;
+    if (inputBusqueda) {
+        inputBusqueda.value = '';
+        inputBusqueda.disabled = false;
+    }
     if (temporizadorDisplay) temporizadorDisplay.textContent = '00:00';
     if (intentosRestantesDisplay) intentosRestantesDisplay.textContent = '8';
 
     detenerTemporizador();
 
-    obtenerJugadorSurtido(
-        3,
+    obtenerJugadorAleatorio(
         function(jugador) {
             estadoJuego.jugadorSecreto = jugador;
             estadoJuego.ultimaNacionalidad = jugador.nationality;
-            var fotoUrl = jugador.photo || jugador.image_url || '';
-            iniciarPantallaJuego(nombre, estadoJuego.dificultad, fotoUrl);
+            iniciarPantallaJuego(nombre, estadoJuego.dificultad);
         },
         function(errorMensaje) {
             mostrarModalAviso('Error de Red', 'No se pudo obtener el jugador secreto: ' + errorMensaje);
@@ -250,10 +234,10 @@ if (inputBusqueda) {
                     });
                 },
                 function(errorMensaje) {
-                    mostrarModalAviso('Error de API', 'Fallo al buscar jugadores: ' + errorMensaje);
+                    console.error('Error al buscar:', errorMensaje);
                 }
             );
-        }, 300);
+        }, 150);
     });
 
     inputBusqueda.addEventListener('blur', function() {
